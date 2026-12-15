@@ -2,7 +2,7 @@
 
 One-page website for **APPLETTO (SMC-PRIVATE) LIMITED**, a software company building mobile apps for Android and iOS.
 
-It is a single static file — [`index.html`](index.html) — with no build step, no dependencies and no framework. Open it in a browser to view it, edit it in any text editor, and host it anywhere that serves static files.
+It is a static site — [`index.html`](index.html) plus [`privacy.html`](privacy.html) and [`terms.html`](terms.html) — with no build step, no dependencies and no framework. Open it in a browser to view it, edit it in any text editor, and host it anywhere that serves static files.
 
 ## Deploying
 
@@ -14,7 +14,9 @@ Import the repo once and every push to `main` redeploys automatically:
 2. Framework preset: **Other**. Leave the build command and output directory empty — the site is already static.
 3. **Deploy**
 
-Settings live in [`vercel.json`](vercel.json): `cleanUrls` so `/index.html` serves at `/`, plus a few standard security headers.
+Settings live in [`vercel.json`](vercel.json): a few standard security headers. Keep `cleanUrls` off, because it redirects the `.html` file Google Search Console uses for verification.
+
+`googlef22a252c8edf53a6.html` is that verification file. Do not delete or rename it, or the site loses verification.
 
 For a custom domain, add it under **Project → Settings → Domains** and point the DNS at Vercel.
 
@@ -37,9 +39,9 @@ Everything below is placeholder content. Search `index.html` for the text and re
 | --- | --- | --- |
 | App cards | `App One`, `App Two`, `App Three`, `App Four` | Real app names + descriptions from your Play Store listings |
 | Play Store links | `play.google.com/store/apps/developer?id=Appletto` | Your developer page URL, or each app's own listing URL |
-| Email | `hello@appletto.com` | Your real contact address (appears 4 times) |
+| Email | `hello@appletto.com` | Your real contact address (also in `privacy.html` and `terms.html`) |
 | Stats | `8+`, `100K+`, `4.5★`, `2025` | Your real numbers — or delete the whole `<div class="stats">` block |
-| Site URL | `https://appletto.com/` | Your domain, in the `canonical` and `og:url` tags |
+| Site URL | `https://appletto.vercel.app/` | Your domain, in the `canonical` and `og:url` tags |
 
 Add or remove app cards by copying or deleting a whole `<article class="app rv">…</article>` block — the grid reflows on its own.
 
