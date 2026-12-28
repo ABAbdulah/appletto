@@ -18,6 +18,8 @@ Settings live in [`vercel.json`](vercel.json): a few standard security headers. 
 
 `googlef22a252c8edf53a6.html` is that verification file. Do not delete or rename it, or the site loses verification.
 
+`app-ads.txt` lets AdMob verify our apps. AdMob looks for it on the website named in each app's Play listing, so if the domain changes, update the listing too.
+
 For a custom domain, add it under **Project → Settings → Domains** and point the DNS at Vercel.
 
 From the CLI instead:
@@ -31,19 +33,11 @@ npx vercel --prod
 
 Also enabled, serving the same branch at `https://ababdulah.github.io/appletto/`. Turn it off under **Settings → Pages** if you only want Vercel.
 
-## Things to fill in
+## Editing the content
 
-Everything below is placeholder content. Search `index.html` for the text and replace it.
+Each app is one `<article class="app app-wide rv">…</article>` block in `index.html`, with its icon and screenshot in `assets/`. Only list apps that are live, and only use numbers you can show in Play Console.
 
-| What | Find | Replace with |
-| --- | --- | --- |
-| App cards | `App One`, `App Two`, `App Three`, `App Four` | Real app names + descriptions from your Play Store listings |
-| Play Store links | `play.google.com/store/apps/developer?id=Appletto` | Your developer page URL, or each app's own listing URL |
-| Email | `hello@appletto.com` | Your real contact address (also in `privacy.html` and `terms.html`) |
-| Stats | `8+`, `100K+`, `4.5★`, `2025` | Your real numbers — or delete the whole `<div class="stats">` block |
-| Site URL | `https://appletto.vercel.app/` | Your domain, in the `canonical` and `og:url` tags |
-
-Add or remove app cards by copying or deleting a whole `<article class="app rv">…</article>` block — the grid reflows on its own.
+The contact email is in `index.html`, `privacy.html` and `terms.html`. The site address is in the `canonical` and `og:url` tags.
 
 ## Changing the look
 
@@ -57,12 +51,6 @@ The colours and spacing all live in the `:root` block at the top of the `<style>
 
 Change those three values and the whole page follows.
 
-## Adding real app icons
+## Adding an app
 
-Each card uses an inline SVG placeholder. To use a real icon, drop the image into an `assets/` folder and swap the icon block:
-
-```html
-<div class="app-icon"><img src="assets/app-one.png" alt="" style="width:100%;height:100%;border-radius:14px"></div>
-```
-
-512×512 PNG (the same file you uploaded to Play Console) works well.
+Copy the CardSweep `<article>`, put a 192×192 icon and a phone screenshot in `assets/`, and link the button to the app's own Play listing.

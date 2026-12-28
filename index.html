@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appletto — Mobile App Studio</title>
-<meta name="description" content="Appletto (SMC-Private) Limited is a software company building Android and iOS apps. We design, ship and maintain products on Google Play with millions of installs in reach.">
+<meta name="description" content="Appletto (SMC-Private) Limited is a software company building Android and iOS apps. Our app CardSweep, on Google Play, finds the subscriptions charging your card.">
 <meta name="theme-color" content="#0a0b10">
 <link rel="canonical" href="https://appletto.vercel.app/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Appletto">
 <meta property="og:title" content="Appletto — Mobile App Studio">
-<meta property="og:description" content="We design, build and ship Android and iOS apps. A portfolio of products live on Google Play.">
+<meta property="og:description" content="We design, build and ship mobile apps. CardSweep is live on Google Play.">
 <meta property="og:url" content="https://appletto.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -29,7 +29,7 @@
   "alternateName": "Appletto",
   "url": "https://appletto.vercel.app/",
   "description": "Software company building Android and iOS applications.",
-  "email": "hello@appletto.com",
+  "email": "abdullahtahirme@gmail.com",
   "address": { "@type": "PostalAddress", "addressCountry": "PK" }
 }
 </script>
@@ -154,19 +154,6 @@
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
   @media (prefers-reduced-motion:reduce){.tile{animation:none}}
 
-  /* ---------- stats ---------- */
-  .stats{
-    position:relative;z-index:1;
-    border-block:1px solid var(--line);
-    background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);
-  }
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
-  .stat{padding:34px 12px 36px;text-align:center;position:relative}
-  .stat + .stat::before{content:"";position:absolute;left:0;top:26%;bottom:26%;width:1px;background:var(--line)}
-  .stat b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.03em}
-  .stat b .u{color:var(--accent)}
-  .stat small{display:block;margin-top:6px;font-size:13.5px;color:var(--muted-2);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-
   /* ---------- sections ---------- */
   section{position:relative;z-index:1}
   .sec{padding:96px 0}
@@ -200,6 +187,22 @@
   }
   .store svg{width:16px;height:16px}
   .store:hover{text-decoration:underline;text-underline-offset:3px}
+
+  .app-wide{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding:0 52px;overflow:hidden}
+  .app-wide:hover{transform:none}
+  .app-copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px;align-self:center;padding-block:52px}
+  .app-logo{border-radius:17px}
+  .app-wide h3{font-size:clamp(26px,3vw,34px);font-weight:800}
+  .app-wide p{flex:none;font-size:17px;max-width:48ch}
+  .app-wide ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15.5px;font-weight:500}
+  .app-wide li{position:relative;padding-left:22px}
+  .app-wide li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .app-wide .btn{margin-top:6px}
+  .app-wide small{color:var(--muted-2);font-size:13.5px}
+  .app-shot{
+    width:min(300px,100%);height:480px;object-fit:cover;object-position:top;margin:52px auto 0;
+    border:7px solid #3a2d72;border-bottom:0;border-radius:38px 38px 0 0;
+  }
 
   /* services */
   .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:20px}
@@ -242,9 +245,9 @@
   @media (max-width:980px){
     .hero-grid{grid-template-columns:1fr;gap:48px}
     .cluster{max-width:380px;margin-inline:auto}
-    .stats-grid{grid-template-columns:repeat(2,1fr)}
-    .stat:nth-child(3)::before,.stat:nth-child(1)::before{display:none}
-    .stats-grid .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .app-wide{grid-template-columns:1fr;gap:0;padding:0 28px}
+    .app-copy{padding-block:36px 0}
+    .app-shot{height:380px;margin-top:36px}
   }
   @media (max-width:720px){
     body{font-size:16px}
@@ -290,7 +293,7 @@
       <p class="lede">Appletto is a product studio shipping Android and iOS applications. We design them, write them, publish them on Google Play, and keep improving them long after launch.</p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="#apps">See our apps</a>
+        <a class="btn btn-primary" href="#apps">See our app</a>
         <a class="btn btn-ghost" href="#contact">Work with us</a>
       </div>
 
@@ -315,73 +318,31 @@
   </div>
 </section>
 
-<!-- ============ STATS ============ -->
-<div class="stats">
-  <div class="wrap stats-grid">
-    <div class="stat"><b>8<span class="u">+</span></b><small>Apps published</small></div>
-    <div class="stat"><b>100<span class="u">K+</span></b><small>Installs</small></div>
-    <div class="stat"><b>4.5<span class="u">★</span></b><small>Average rating</small></div>
-    <div class="stat"><b>2025</b><small>Founded</small></div>
-  </div>
-</div>
-
 <!-- ============ APPS ============ -->
 <section class="sec" id="apps">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">Our portfolio</p>
-      <h2>Apps we've shipped to Google Play</h2>
-      <p class="lede">Every product below was built end to end by our own team — from the first wireframe to the release on the store and the updates that followed.</p>
+      <p class="eyebrow">Our app</p>
+      <h2>Now on Google Play</h2>
+      <p class="lede">Built end to end by our own team, from the first wireframe to the release on the store.</p>
     </div>
 
     <div class="apps">
-      <article class="app rv">
-        <div class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9m5 9V5m5 13v-6m5 6V8"/></svg></div>
-        <span class="tag">Productivity</span>
-        <h3>App One</h3>
-        <p>A short line about what this app does and who it is for. Replace this text with the real description from your Play Store listing.</p>
-        <a class="store" href="https://play.google.com/store/apps/developer?id=Appletto" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3 13 11.7l-2.4 2.4L3 6.5a2 2 0 0 1 .6-4.2Zm11.8 11.8 2.9 2.9-11.1 6.4a2 2 0 0 1-2.6-.7l10.8-8.6Zm4.9-3.9a2 2 0 0 1 0 3.6l-2.6 1.5-3.1-3.3 3.1-3.3 2.6 1.5ZM5.2 2.6l9.4 5.4-2.3 2.5L4.7 3.3c.1-.3.3-.5.5-.7Z"/></svg>
-          View on Google Play
-        </a>
+      <article class="app app-wide rv">
+        <div class="app-copy">
+          <img class="app-logo" src="assets/cardsweep-icon.png" width="72" height="72" alt="">
+          <h3>CardSweep</h3>
+          <p>CardSweep reads a bank statement you choose and finds the subscriptions charging your card. See what each one costs, when it renews next, and what you save when you stop it.</p>
+          <ul>
+            <li>What is left to pay this month</li>
+            <li>Reminders before a renewal leaves your card</li>
+            <li>No bank login, and your statement file is not stored</li>
+          </ul>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.appletto.cardsweep" target="_blank" rel="noopener">Get it on Google Play</a>
+          <small>Free with ads. CardSweep Pro is optional.</small>
+        </div>
+        <img class="app-shot" src="assets/cardsweep-home.webp" width="680" height="1202" loading="lazy" alt="CardSweep home screen showing what is left to pay this month and the next charges">
       </article>
-
-      <article class="app rv">
-        <div class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z"/></svg></div>
-        <span class="tag">Lifestyle</span>
-        <h3>App Two</h3>
-        <p>A short line about what this app does and who it is for. Replace this text with the real description from your Play Store listing.</p>
-        <a class="store" href="https://play.google.com/store/apps/developer?id=Appletto" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3 13 11.7l-2.4 2.4L3 6.5a2 2 0 0 1 .6-4.2Zm11.8 11.8 2.9 2.9-11.1 6.4a2 2 0 0 1-2.6-.7l10.8-8.6Zm4.9-3.9a2 2 0 0 1 0 3.6l-2.6 1.5-3.1-3.3 3.1-3.3 2.6 1.5ZM5.2 2.6l9.4 5.4-2.3 2.5L4.7 3.3c.1-.3.3-.5.5-.7Z"/></svg>
-          View on Google Play
-        </a>
-      </article>
-
-      <article class="app rv">
-        <div class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 14 9-14 9V3Z"/></svg></div>
-        <span class="tag">Entertainment</span>
-        <h3>App Three</h3>
-        <p>A short line about what this app does and who it is for. Replace this text with the real description from your Play Store listing.</p>
-        <a class="store" href="https://play.google.com/store/apps/developer?id=Appletto" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3 13 11.7l-2.4 2.4L3 6.5a2 2 0 0 1 .6-4.2Zm11.8 11.8 2.9 2.9-11.1 6.4a2 2 0 0 1-2.6-.7l10.8-8.6Zm4.9-3.9a2 2 0 0 1 0 3.6l-2.6 1.5-3.1-3.3 3.1-3.3 2.6 1.5ZM5.2 2.6l9.4 5.4-2.3 2.5L4.7 3.3c.1-.3.3-.5.5-.7Z"/></svg>
-          View on Google Play
-        </a>
-      </article>
-
-      <article class="app rv">
-        <div class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <span class="tag">Utilities</span>
-        <h3>App Four</h3>
-        <p>A short line about what this app does and who it is for. Replace this text with the real description from your Play Store listing.</p>
-        <a class="store" href="https://play.google.com/store/apps/developer?id=Appletto" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3 13 11.7l-2.4 2.4L3 6.5a2 2 0 0 1 .6-4.2Zm11.8 11.8 2.9 2.9-11.1 6.4a2 2 0 0 1-2.6-.7l10.8-8.6Zm4.9-3.9a2 2 0 0 1 0 3.6l-2.6 1.5-3.1-3.3 3.1-3.3 2.6 1.5ZM5.2 2.6l9.4 5.4-2.3 2.5L4.7 3.3c.1-.3.3-.5.5-.7Z"/></svg>
-          View on Google Play
-        </a>
-      </article>
-    </div>
-
-    <div class="cta-row rv" style="margin-top:36px">
-      <a class="btn btn-ghost" href="https://play.google.com/store/apps/developer?id=Appletto" target="_blank" rel="noopener">See all apps on Google Play</a>
     </div>
   </div>
 </section>
@@ -427,10 +388,10 @@
       <p class="eyebrow">Get in touch</p>
       <h2>Tell us what you want to build</h2>
       <p>Send us a short brief — what the app should do and who it is for. We will come back with a plan, a timeline and a price.</p>
-      <a class="mail" href="mailto:hello@appletto.com">hello@appletto.com</a>
+      <a class="mail" href="mailto:abdullahtahirme@gmail.com">abdullahtahirme@gmail.com</a>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:hello@appletto.com">Email us</a>
-        <a class="btn btn-ghost" href="https://play.google.com/store/apps/developer?id=Appletto" target="_blank" rel="noopener">Browse our apps</a>
+        <a class="btn btn-primary" href="mailto:abdullahtahirme@gmail.com">Email us</a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.appletto.cardsweep" target="_blank" rel="noopener">See CardSweep</a>
       </div>
     </div>
   </div>
@@ -446,14 +407,14 @@
       <div class="foot-links">
         <a href="#apps">Apps</a>
         <a href="#services">What we do</a>
-        <a href="mailto:hello@appletto.com">Contact</a>
+        <a href="mailto:abdullahtahirme@gmail.com">Contact</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; Conditions</a>
       </div>
     </div>
     <p class="legal">
       &copy; <span id="yr">2026</span> APPLETTO (SMC-PRIVATE) LIMITED. All rights reserved.<br>
-      Google Play and the Google Play logo are trademarks of Google LLC.
+      Google Play and the Google Play logo are trademarks of Google LLC. Other names and logos in screenshots belong to their owners.
     </p>
   </div>
 </footer>
