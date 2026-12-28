@@ -1,6 +1,6 @@
 # Appletto — company website
 
-One-page website for **APPLETTO (SMC-PRIVATE) LIMITED**, a software company building mobile apps for Android and iOS.
+One-page website for **APPLETTO (SMC-PRIVATE) LIMITED**, a software company that makes Android apps.
 
 It is a static site — [`index.html`](index.html) plus [`privacy.html`](privacy.html) and [`terms.html`](terms.html) — with no build step, no dependencies and no framework. Open it in a browser to view it, edit it in any text editor, and host it anywhere that serves static files.
 
@@ -35,22 +35,18 @@ Also enabled, serving the same branch at `https://ababdulah.github.io/appletto/`
 
 ## Editing the content
 
-Each app is one `<article class="app app-wide rv">…</article>` block in `index.html`, with its icon and screenshot in `assets/`. Only list apps that are live, and only use numbers you can show in Play Console.
+The words are in `index.html`, one `<section>` per screen: the opening, what CardSweep shows, your data, free and Pro, and work with us. Only list apps that are live, and only state facts the app or Play Console can back up. The free and Pro table has to match the paywall in the app.
 
-The contact email is in `index.html`, `privacy.html` and `terms.html`. The site address is in the `canonical` and `og:url` tags.
+The card statement in the opening is an example. Its eight marked charges are the same eight as in the app screen beside it, and they add up to the same $114.95. Keep them in step if you change the screen.
+
+The contact email is in `index.html`, `privacy.html` and `terms.html`. The site address is in the `canonical` and `og:` tags.
 
 ## Changing the look
 
-The colours and spacing all live in the `:root` block at the top of the `<style>` tag:
+The colours are at the top of [`site.css`](site.css), next to the few parts that are special to this site. [`legal.css`](legal.css) styles the privacy and terms pages.
 
-```css
---accent:   #00e5a0;   /* primary green */
---accent-2: #5b8cff;   /* secondary blue */
---bg:       #0a0b10;   /* page background */
-```
+`kit/` holds the shared layout, button and motion files. Leave those as they are and override them in `site.css`.
 
-Change those three values and the whole page follows.
+## Screens
 
-## Adding an app
-
-Copy the CardSweep `<article>`, put a 192×192 icon and a phone screenshot in `assets/`, and link the button to the app's own Play listing.
+`assets/cardsweep-*.webp` are the top parts of the Play Store screenshots, 688 pixels wide. `assets/share.jpg` is the picture shown when someone shares a link to the site.

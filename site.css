@@ -1,0 +1,124 @@
+/* Appletto: the brand colours and the few parts the kit does not have. Load it last. */
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f4f2; --p-ink: #0a0b10; --p-muted: #4b4d54;
+  --p-accent: #00794c; --p-accent-ink: #ffffff; --p-action: #0a0b10; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0b10; --p-inv-surface: #17181d; --p-inv-ink: #ffffff; --p-inv-muted: #a3a5ab;
+  --p-inv-accent: #00e5a0; --p-inv-accent-ink: #0a0b10; --p-inv-action: #00e5a0; --p-inv-action-ink: #0a0b10;
+  --brand: #00e5a0;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+.ground-brand {
+  --bg: var(--brand); --surface: #33eab3; --ink: #0a0b10; --muted: #0a0b10; --card: #33eab3;
+  --accent: #0a0b10; --accent-ink: #00e5a0; --action: #0a0b10; --action-ink: #ffffff;
+  --line: rgb(10 11 16 / .18); --line-strong: rgb(10 11 16 / .32);
+  background: var(--bg); color: var(--ink);
+}
+.nav__logo img { width: 114px; height: 26px; }
+
+/* the phone: a black edge round a real screen, cut off at the foot */
+.phone { --w: 300px; width: var(--w); padding: 9px 9px 0; background: #0a0b10; border-radius: calc(var(--w) * .085) calc(var(--w) * .085) 0 0; overflow: hidden; }
+.phone img { width: 100%; border-radius: calc(var(--w) * .068) calc(var(--w) * .068) 0 0; }
+
+/* the hero: a card statement with its subscriptions marked, and the app's list of the same charges */
+.desk { background: var(--brand); border-radius: var(--r-lg); overflow: hidden; }
+.stmt { position: absolute; left: 32px; top: 32px; bottom: 0; width: 416px; padding: 26px 24px 0; background: #fff; color: #0a0b10; font: 400 13px/1 var(--font-mono); overflow: hidden; isolation: isolate; }
+.stmt__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid #0a0b10; }
+.stmt__head b { font: 500 17px/1 var(--font-text); letter-spacing: -.01em; }
+.stmt__head span { color: #5f6166; font-size: 12px; }
+.stmt li { position: relative; display: grid; grid-template-columns: 62px 1fr auto; padding: 14px 0; }
+.stmt li > span { position: relative; z-index: 1; }
+.stmt li > span:first-child { color: #5f6166; }
+.stmt .is-sub > span:first-child { color: inherit; }
+.stmt .is-sub::before { content: ""; position: absolute; inset: 6px -8px 5px; background: var(--brand); border-radius: 3px 9px 4px 11px / 8px 4px 10px 3px; transform-origin: 0 50%; }
+.phone--hero { position: absolute; right: 32px; bottom: 0; --w: 268px; height: 60%; }
+@media (prefers-reduced-motion: no-preference) {
+  .stmt .is-sub::before { animation: mark .42s cubic-bezier(.3, .7, .2, 1) calc(.5s + var(--i) * .11s) backwards; }
+  @keyframes mark { from { transform: scaleX(0); } }
+}
+
+/* the screens: the list on the left, one phone standing on the next section */
+.shots, .shots__text { height: 100%; }
+.shots__text { display: flex; flex-direction: column; }
+.shots__text h2 { margin-bottom: var(--head-gap); }
+.shots .rows > li:last-child { border-bottom: 0; }
+.shots .rows__name { font-size: var(--t-card); }
+.shots .rows > li > p { color: var(--muted); }
+[data-peek-to]:focus-visible { outline-offset: 4px; }
+.shots__phone { align-self: end; margin-bottom: calc(-1 * var(--padb)); }
+.shots__phone .phone { --w: 453px; margin-left: auto; }
+
+.data { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(48px, 6vw, 96px); }  /* the gap clears the tail of the big g */
+.facts { margin: 0; }
+.facts > div { padding-top: var(--s-4); border-top: 1px solid var(--line-strong); }
+.facts dt { font-weight: 500; font-size: var(--t-card); }
+.facts dd { margin: var(--s-2) 0 0; color: var(--muted); max-width: 38ch; }
+
+.plans__text, .work__text { display: grid; gap: var(--s-5); align-content: start; }
+.plans table { width: 100%; border-collapse: collapse; text-align: left; }
+.plans :is(th, td) { padding: 25px 16px 25px 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: top; }
+.plans thead :is(th, td) { padding-top: 0; font-weight: 500; font-size: var(--t-card); border-bottom-color: var(--ink); }
+.plans tbody th { width: 42%; color: var(--muted); }
+.plans tbody td:last-child { font-weight: 500; }
+.plans__note { margin-top: var(--s-5); color: var(--muted); max-width: 62ch; }
+
+#work .rows > li { padding-block: 34px; }
+#work .rows > li:first-child { padding-top: 0; }
+#work .rows > li:last-child { border-bottom: 0; }
+#work .rows__name { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -.02em; }
+#work .rows > li > p { color: var(--muted); font-size: 18px; }
+
+.work__shot { width: 100%; height: auto; border-radius: var(--r-md); margin-top: var(--s-5); }
+
+.close__logo { width: 100%; height: auto; margin-top: auto; }
+
+/* a wide, short screen: a section is at least one screen tall and grows with what it holds. The kit
+   fixes the height from 1280 up, which laid the big wordmark over the footer's links. */
+@media (min-width: 1280px) {
+  main > .section, footer.closing {
+    height: auto; min-height: 100svh;
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr;
+  }
+  main > .section > .wrap, footer.closing > .wrap { height: auto; }
+}
+
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .stmt { left: 20px; width: 370px; }
+  .phone--hero { right: 20px; --w: 220px; }
+  .shots__phone .phone { --w: 380px; }
+}
+@media (max-width: 1023px) {
+  .stmt { width: 62%; }
+  .phone--hero { --w: 240px; height: 74%; }
+  .shots { height: auto; row-gap: var(--s-7); }
+  .shots__text { height: auto; }
+  .shots__phone { justify-self: center; width: min(420px, 100%); }
+  .shots__phone .phone { --w: 420px; width: 100%; }
+  .plans, #work .grid { row-gap: var(--s-7); }
+}
+@media (max-width: 639px) {
+  .hero-split > .hero-visual.desk { min-height: 300px; }
+  .stmt { left: 14px; top: 14px; width: 78%; padding: 18px 14px 0; font-size: 11px; }
+  .stmt__head { padding-bottom: 12px; }
+  .stmt__head b { font-size: 14px; }
+  .stmt__head span:last-child { display: none; }
+  .stmt li { grid-template-columns: 50px 1fr auto; padding: 10px 0; }
+  .stmt li:nth-child(n + 10) { display: none; }
+  .stmt .is-sub::before { inset: 3px -6px 2px; }
+  .phone--hero { right: 14px; --w: 148px; padding: 5px 5px 0; height: 68%; }
+  .shots { flex: 1 1 auto; align-content: space-between; }
+  .shots__phone { width: 100%; }
+  .shots__phone .phone { --w: 342px; }
+  .facts { row-gap: var(--s-5); }
+  .data { gap: var(--s-7); }
+  .plans :is(th, td) { padding: 14px 10px 14px 0; font-size: 16px; }
+  #work .rows > li { padding-block: 20px; }
+  .plans tbody th { width: 38%; }
+}
+@media (max-width: 359px) {
+  .nav__logo img { width: 92px; height: 21px; }
+}

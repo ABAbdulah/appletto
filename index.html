@@ -1,27 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Appletto — Mobile App Studio</title>
-<meta name="description" content="Appletto (SMC-Private) Limited is a software company building Android and iOS apps. Our app CardSweep, on Google Play, finds the subscriptions charging your card.">
-<meta name="theme-color" content="#0a0b10">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appletto: Android apps, starting with CardSweep</title>
+<meta name="description" content="Appletto makes Android apps. The first, CardSweep, reads a bank statement you choose and lists the subscriptions charging your card.">
 <link rel="canonical" href="https://appletto.vercel.app/">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Appletto">
-<meta property="og:title" content="Appletto — Mobile App Studio">
-<meta property="og:description" content="We design, build and ship mobile apps. CardSweep is live on Google Play.">
+<meta property="og:title" content="Our first app finds your subscriptions">
+<meta property="og:description" content="CardSweep reads a bank statement you choose and lists what is charging your card. Free on Google Play.">
 <meta property="og:url" content="https://appletto.vercel.app/">
+<meta property="og:image" content="https://appletto.vercel.app/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/system.css">
+<link rel="stylesheet" href="kit/motion/motion.css">
+<link rel="stylesheet" href="kit/layout/layout.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,410 +34,184 @@
   "name": "APPLETTO (SMC-PRIVATE) LIMITED",
   "alternateName": "Appletto",
   "url": "https://appletto.vercel.app/",
-  "description": "Software company building Android and iOS applications.",
+  "logo": "https://appletto.vercel.app/assets/apple-touch-icon.png",
+  "description": "Software company that makes Android apps.",
   "email": "abdullahtahirme@gmail.com",
-  "address": { "@type": "PostalAddress", "addressCountry": "PK" }
+  "address": { "@type": "PostalAddress", "addressCountry": "PK" },
+  "sameAs": ["https://www.instagram.com/appletto.apps", "https://www.youtube.com/@app_letto", "https://www.facebook.com/profile.php?id=61597948000671"]
 }
-</script>
-
-<style>
-  :root{
-    --bg:#0a0b10;
-    --bg-2:#10121a;
-    --panel:rgba(255,255,255,.035);
-    --line:rgba(255,255,255,.09);
-    --line-strong:rgba(255,255,255,.16);
-    --ink:#f2f4f8;
-    --muted:#9aa3b2;
-    --muted-2:#6f7889;
-    --accent:#00e5a0;
-    --accent-2:#5b8cff;
-    --radius:18px;
-    --maxw:1140px;
-  }
-
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font:400 17px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  img,svg{display:block;max-width:100%}
-  h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:800}
-  p{margin:0}
-
-  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
-  .eyebrow{
-    font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--accent);margin-bottom:18px;
-  }
-  .lede{color:var(--muted);font-size:18px;max-width:58ch}
-
-  /* ---------- glow backdrop ---------- */
-  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .glow::before,.glow::after{
-    content:"";position:absolute;width:760px;height:760px;border-radius:50%;filter:blur(130px);opacity:.3;
-  }
-  .glow::before{background:var(--accent);top:-340px;left:-220px}
-  .glow::after{background:var(--accent-2);top:120px;right:-320px;opacity:.22}
-
-  /* ---------- nav ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);
-    background:color-mix(in srgb,var(--bg) 78%,transparent);
-    border-bottom:1px solid transparent;
-    transition:border-color .25s,background .25s;
-  }
-  header.stuck{border-bottom-color:var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
-  .nav{display:flex;align-items:center;gap:28px;height:72px}
-  .brand{display:flex;align-items:center}
-  .nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500;color:var(--muted)}
-  .nav-links a:hover{color:var(--ink)}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;
-    border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;
-    white-space:nowrap;
-  }
-  .btn-primary{background:var(--accent);color:#04120d;box-shadow:0 10px 30px -10px rgba(0,229,160,.65)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(0,229,160,.75)}
-  .btn-ghost{border-color:var(--line-strong);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .btn-sm{padding:10px 18px;font-size:14px}
-  .nav .btn{margin-left:4px}
-
-  /* ---------- hero ---------- */
-  .hero{position:relative;z-index:1;padding:92px 0 80px}
-  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
-  .pill{
-    display:inline-flex;align-items:center;gap:10px;
-    padding:7px 15px 7px 11px;border:1px solid var(--line);border-radius:999px;
-    background:var(--panel);font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:26px;
-  }
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(0,229,160,.18)}
-  .hero h1{font-size:clamp(42px,5.4vw,66px)}
-  .hero h1 .grad{
-    background:linear-gradient(100deg,var(--accent),#7cf6ff 55%,var(--accent-2));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p{margin-top:22px}
-  .cta-row{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
-  .trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px;font-size:14px;color:var(--muted-2);font-weight:500}
-  .trust span{display:flex;align-items:center;gap:8px}
-  .tick{width:16px;height:16px;flex:0 0 auto;color:var(--accent)}
-
-  /* app icon cluster */
-  .cluster{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;perspective:1200px}
-  .tile{
-    aspect-ratio:1;border-radius:22px;border:1px solid var(--line);
-    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
-    display:grid;place-items:center;
-    box-shadow:0 22px 50px -24px rgba(0,0,0,.9);
-    animation:float 7s ease-in-out infinite;
-  }
-  .tile svg{width:42%;height:42%;color:var(--accent)}
-  .tile:nth-child(2){animation-delay:-1.2s}
-  .tile:nth-child(3){animation-delay:-2.4s;background:linear-gradient(160deg,rgba(0,229,160,.16),rgba(255,255,255,.02));border-color:rgba(0,229,160,.3)}
-  .tile:nth-child(4){animation-delay:-3.6s}
-  .tile:nth-child(5){animation-delay:-4.8s;background:linear-gradient(160deg,rgba(91,140,255,.18),rgba(255,255,255,.02));border-color:rgba(91,140,255,.32)}
-  .tile:nth-child(5) svg{color:var(--accent-2)}
-  .tile:nth-child(6){animation-delay:-6s}
-  .tile:nth-child(7){animation-delay:-2s}
-  .tile:nth-child(8){animation-delay:-5.4s}
-  .tile:nth-child(9){animation-delay:-3.1s}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
-  @media (prefers-reduced-motion:reduce){.tile{animation:none}}
-
-  /* ---------- sections ---------- */
-  section{position:relative;z-index:1}
-  .sec{padding:96px 0}
-  .sec-head{max-width:640px;margin-bottom:52px}
-  .sec-head h2{font-size:clamp(30px,3.9vw,44px)}
-  .sec-head p{margin-top:18px}
-
-  /* apps */
-  .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:20px}
-  .app{
-    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
-    background:var(--panel);display:flex;flex-direction:column;gap:14px;
-    transition:transform .22s,border-color .22s,background .22s;
-  }
-  .app:hover{transform:translateY(-4px);border-color:var(--line-strong);background:rgba(255,255,255,.055)}
-  .app-icon{
-    width:56px;height:56px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto;
-    background:linear-gradient(150deg,rgba(0,229,160,.2),rgba(91,140,255,.16));
-    border:1px solid var(--line);
-  }
-  .app-icon svg{width:26px;height:26px;color:var(--accent)}
-  .app h3{font-size:19px;font-weight:700;letter-spacing:-.015em}
-  .app p{color:var(--muted);font-size:15.5px;line-height:1.6;flex:1}
-  .tag{
-    align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
-  }
-  .store{
-    display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--accent);
-    margin-top:2px;
-  }
-  .store svg{width:16px;height:16px}
-  .store:hover{text-decoration:underline;text-underline-offset:3px}
-
-  .app-wide{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding:0 52px;overflow:hidden}
-  .app-wide:hover{transform:none}
-  .app-copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px;align-self:center;padding-block:52px}
-  .app-logo{border-radius:17px}
-  .app-wide h3{font-size:clamp(26px,3vw,34px);font-weight:800}
-  .app-wide p{flex:none;font-size:17px;max-width:48ch}
-  .app-wide ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15.5px;font-weight:500}
-  .app-wide li{position:relative;padding-left:22px}
-  .app-wide li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-  .app-wide .btn{margin-top:6px}
-  .app-wide small{color:var(--muted-2);font-size:13.5px}
-  .app-shot{
-    width:min(300px,100%);height:480px;object-fit:cover;object-position:top;margin:52px auto 0;
-    border:7px solid #3a2d72;border-bottom:0;border-radius:38px 38px 0 0;
-  }
-
-  /* services */
-  .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:20px}
-  .card{
-    border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px 32px;
-    background:linear-gradient(170deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
-  }
-  .card .num{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.1em;margin-bottom:16px}
-  .card h3{font-size:20px;margin-bottom:11px}
-  .card p{color:var(--muted);font-size:15.5px;line-height:1.65}
-
-  /* contact */
-  .contact{
-    border:1px solid var(--line);border-radius:26px;padding:62px 48px;text-align:center;
-    background:
-      radial-gradient(900px 300px at 50% -40%,rgba(0,229,160,.16),transparent 70%),
-      linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
-  }
-  .contact h2{font-size:clamp(29px,3.7vw,42px);max-width:20ch;margin-inline:auto}
-  .contact p{margin:20px auto 0;color:var(--muted);max-width:50ch}
-  .contact .cta-row{justify-content:center}
-  .mail{
-    display:block;margin-top:26px;font-size:17px;font-weight:700;color:var(--accent);
-  }
-  .mail:hover{text-decoration:underline;text-underline-offset:4px}
-
-  /* footer */
-  footer{border-top:1px solid var(--line);padding:40px 0;position:relative;z-index:1;margin-top:40px}
-  .foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted-2)}
-  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
-  .foot-links a:hover{color:var(--ink)}
-  .legal{font-size:13px;color:var(--muted-2);margin-top:14px;line-height:1.6}
-
-  /* reveal — only hidden once JS confirms it can reveal them again */
-  .rv{transition:opacity .6s ease,transform .6s ease}
-  html.js .rv:not(.in){opacity:0;transform:translateY(22px)}
-  @media (prefers-reduced-motion:reduce){html.js .rv:not(.in){opacity:1;transform:none;transition:none}}
-
-  /* ---------- responsive ---------- */
-  @media (max-width:980px){
-    .hero-grid{grid-template-columns:1fr;gap:48px}
-    .cluster{max-width:380px;margin-inline:auto}
-    .app-wide{grid-template-columns:1fr;gap:0;padding:0 28px}
-    .app-copy{padding-block:36px 0}
-    .app-shot{height:380px;margin-top:36px}
-  }
-  @media (max-width:720px){
-    body{font-size:16px}
-    .nav-links{display:none}
-    .nav{gap:14px}
-    .nav .btn{margin-left:auto}
-    .hero{padding:62px 0 56px}
-    .sec{padding:72px 0}
-    .contact{padding:46px 24px;border-radius:20px}
-    .trust{gap:14px}
-  }
-</style>
-
-<script>
-  /* Opt into the scroll-reveal animation only when we can undo it.
-     Without this the sections would stay invisible if JS never runs. */
-  if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
 </script>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
 
-<header id="top">
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Appletto home">
-      <img src="assets/appletto-logo.svg" width="127" height="29" alt="">
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#apps">Apps</a>
-      <a href="#services">What we do</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="Appletto, top of the page"><img src="assets/appletto-wordmark.svg" width="114" height="26" alt=""></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#cardsweep">CardSweep</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pro">Free and Pro</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Work with us</a></div>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#contact">Get in touch</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.appletto.cardsweep" target="_blank" rel="noopener">Get CardSweep</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="pill"><span class="dot" aria-hidden="true"></span> SMC-Private Limited &middot; Registered software company</span>
-      <h1>We build mobile apps <span class="grad">people actually keep.</span></h1>
-      <p class="lede">Appletto is a product studio shipping Android and iOS applications. We design them, write them, publish them on Google Play, and keep improving them long after launch.</p>
-
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#apps">See our app</a>
-        <a class="btn btn-ghost" href="#contact">Work with us</a>
-      </div>
-
-      <div class="trust">
-        <span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Live on Google Play</span>
-        <span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> In-house design &amp; engineering</span>
-        <span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Long-term maintenance</span>
-      </div>
-    </div>
-
-    <div class="cluster" aria-hidden="true">
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 14 9-14 9V3Z"/></svg></div>
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9m5 9V5m5 13v-6m5 6V8"/></svg></div>
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z"/></svg></div>
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h10"/></svg></div>
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.4 5.4 0 0 0-7.6 0L12 6.8l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 21.6l8.8-8.4a5.4 5.4 0 0 0 0-7.6Z"/></svg></div>
-      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/></svg></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ APPS ============ -->
-<section class="sec" id="apps">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">Our app</p>
-      <h2>Now on Google Play</h2>
-      <p class="lede">Built end to end by our own team, from the first wireframe to the release on the store.</p>
-    </div>
-
-    <div class="apps">
-      <article class="app app-wide rv">
-        <div class="app-copy">
-          <img class="app-logo" src="assets/cardsweep-icon.png" width="72" height="72" alt="">
-          <h3>CardSweep</h3>
-          <p>CardSweep reads a bank statement you choose and finds the subscriptions charging your card. See what each one costs, when it renews next, and what you save when you stop it.</p>
-          <ul>
-            <li>What is left to pay this month</li>
-            <li>Reminders before a renewal leaves your card</li>
-            <li>No bank login, and your statement file is not stored</li>
-          </ul>
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.appletto.cardsweep" target="_blank" rel="noopener">Get it on Google Play</a>
-          <small>Free with ads. CardSweep Pro is optional.</small>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">Our first app finds your subscriptions</h1>
+          <p class="t-lead">CardSweep reads a bank statement you choose and lists what is charging your card, what each one costs and when it renews. It is free for Android phones.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.appletto.cardsweep" target="_blank" rel="noopener">Get CardSweep<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#cardsweep">See the screens</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Runs on</dt><dd>Android phones</dd></div>
+            <div><dt>Reads</dt><dd>PDF and CSV statements</dd></div>
+            <div><dt>Costs</dt><dd>Free with ads</dd></div>
+          </dl>
         </div>
-        <img class="app-shot" src="assets/cardsweep-home.webp" width="680" height="1202" loading="lazy" alt="CardSweep home screen showing what is left to pay this month and the next charges">
-      </article>
+        <div class="hero-visual span-6 start-7 desk" role="img" aria-label="A card statement with eight subscriptions marked in green, next to the CardSweep app listing the same eight at 114.95 dollars a month">
+          <div class="stmt" aria-hidden="true">
+            <div class="stmt__head"><b>Card statement</b><span>Card 4821</span><span>23 Nov to 22 Dec</span></div>
+            <ul>
+              <li class="is-sub" style="--i:0"><span>28 Nov</span><span>NOTION LABS</span><span>10.00</span></li>
+              <li><span>30 Nov</span><span>GROCERY STORE 0142</span><span>64.20</span></li>
+              <li class="is-sub" style="--i:1"><span>03 Dec</span><span>NETFLIX.COM</span><span>17.99</span></li>
+              <li><span>05 Dec</span><span>FUEL STATION</span><span>38.00</span></li>
+              <li class="is-sub" style="--i:2"><span>06 Dec</span><span>SPOTIFY</span><span>11.99</span></li>
+              <li class="is-sub" style="--i:3"><span>09 Dec</span><span>OPENAI CHATGPT</span><span>20.00</span></li>
+              <li><span>11 Dec</span><span>PHARMACY</span><span>12.45</span></li>
+              <li class="is-sub" style="--i:4"><span>12 Dec</span><span>CANVA</span><span>15.00</span></li>
+              <li class="is-sub" style="--i:5"><span>15 Dec</span><span>ADOBE</span><span>22.99</span></li>
+              <li class="is-sub" style="--i:6"><span>18 Dec</span><span>DISNEY PLUS</span><span>9.99</span></li>
+              <li><span>19 Dec</span><span>CITY PARKING</span><span>4.50</span></li>
+              <li class="is-sub" style="--i:7"><span>20 Dec</span><span>DUOLINGO</span><span>6.99</span></li>
+              <li><span>21 Dec</span><span>BAKERY</span><span>8.10</span></li>
+              <li><span>22 Dec</span><span>HARDWARE STORE</span><span>27.30</span></li>
+            </ul>
+          </div>
+          <div class="phone phone--hero" aria-hidden="true"><img src="assets/cardsweep-list.webp" width="688" height="1216" alt="" fetchpriority="high"></div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ SERVICES ============ -->
-<section class="sec" id="services" style="padding-top:0">
+  <section class="section" id="cardsweep" aria-labelledby="cardsweep-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="grid shots" data-peek>
+        <div class="span-5 shots__text">
+          <h2 id="cardsweep-h">What CardSweep shows you</h2>
+          <ul class="rows">
+          <li data-peek-to="calendar" tabindex="0"><span class="rows__name">Every charge on a calendar</span><p>Your next charges by date, and what is left to pay this month.</p></li>
+          <li data-peek-to="list" tabindex="0"><span class="rows__name">All your subscriptions in one list</span><p>Sort them by next charge, price or category. The monthly total sits on top.</p></li>
+          <li data-peek-to="price" tabindex="0"><span class="rows__name">The month a price went up</span><p>Open a service to see each payment. This one rose by $2.50 in December.</p></li>
+          <li data-peek-to="cards" tabindex="0"><span class="rows__name">Every place that charged your card</span><p>See who can charge it again, and how much each one has taken so far.</p></li>
+          <li data-peek-to="savings" tabindex="0"><span class="rows__name">What cancelling saves you</span><p>Mark a subscription as cancelled and its cost moves to your savings.</p></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 shots__phone">
+          <div class="phone">
+            <img data-peek-for="calendar" src="assets/cardsweep-calendar.webp" width="688" height="1216" alt="December calendar in CardSweep with a service logo on each charge date" loading="lazy">
+            <img data-peek-for="list" src="assets/cardsweep-list.webp" width="688" height="1216" alt="List of eight subscriptions in CardSweep, 114.95 dollars a month" hidden loading="lazy">
+            <img data-peek-for="price" src="assets/cardsweep-price.webp" width="688" height="1216" alt="Payment history of one subscription, with a 2.50 dollar rise in December" hidden loading="lazy">
+            <img data-peek-for="cards" src="assets/cardsweep-cards.webp" width="688" height="1216" alt="List of places that have charged one card, with totals" hidden loading="lazy">
+            <img data-peek-for="savings" src="assets/cardsweep-savings.webp" width="688" height="1216" alt="Savings screen showing 27.94 dollars saved each month" hidden loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="data" data-moment="letters-assemble" aria-labelledby="data-h">
+    <div class="wrap data">
+      <h2 class="mo-la__type" id="data-h">No bank login needed</h2>
+      <dl class="facts grid">
+        <div class="span-4"><dt>Your statement</dt><dd>You pick one PDF or CSV file. We read it in memory and do not store it.</dd></div>
+        <div class="span-4"><dt>Your card</dt><dd>We never ask for your bank login or your full card number.</dd></div>
+        <div class="span-4"><dt>Your account</dt><dd>Export your data or delete your account in Settings, any time.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="pro" aria-labelledby="pro-h">
+    <div class="wrap">
+      <div class="grid plans">
+        <div class="span-5 plans__text">
+          <h2 id="pro-h">CardSweep free and Pro</h2>
+          <p class="t-lead">The free app does the main job. Pro takes off the limits and the ads. The app shows the price in your currency before you buy.</p>
+        </div>
+        <div class="span-6 start-7">
+          <table>
+            <thead><tr><td></td><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Statement scans</th><td>One a month</td><td>No limit</td></tr>
+            <tr><th scope="row">Subscriptions you add by hand</th><td>Up to 5</td><td>No limit</td></tr>
+            <tr><th scope="row">Places that charged your card</th><td>The first three</td><td>The full list</td></tr>
+            <tr><th scope="row">Price rise alerts show</th><td>A price rose</td><td>The service and the amount</td></tr>
+            <tr><th scope="row">Ads</th><td>Yes</td><td>None</td></tr>
+            <tr><th scope="row">Cost</th><td>Free</td><td>Yearly plan, or pay once</td></tr>
+            </tbody>
+          </table>
+          <p class="t-small plans__note">CardSweep does not cancel subscriptions for you. It opens the billing page of services it knows, and you cancel there.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 work__text">
+          <h2 id="work-h">Need an Android app built?</h2>
+          <p class="t-lead">We take on work for other companies. Email us what the app should do and who it is for. We reply with a plan, a timeline and a price.</p>
+          <p><a class="link" href="mailto:abdullahtahirme@gmail.com">abdullahtahirme@gmail.com</a></p>
+          <img class="work__shot" src="assets/cardsweep-store.webp" width="1024" height="500" loading="lazy" alt="Our Google Play banner for CardSweep, with the app icon and its home screen">
+        </div>
+        <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Design</span><p>Screens, user flows and the pictures for your store page.</p></li>
+          <li><span class="rows__name">Android app</span><p>Built, tested and kept up to date after launch.</p></li>
+          <li><span class="rows__name">Server</span><p>Sign-in, payments, reminders and the database behind them.</p></li>
+          <li><span class="rows__name">Google Play</span><p>The listing, the review and every release after it.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing ground-brand" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">What we do</p>
-      <h2>One team, the whole product</h2>
-      <p class="lede">We are not a reseller or an agency that hands work off. Design, engineering and release management all sit under one roof.</p>
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <h2 id="close-h">Check your own statement</h2>
+        <a class="btn btn--primary" href="https://play.google.com/store/apps/details?id=com.appletto.cardsweep" target="_blank" rel="noopener">Get CardSweep<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <img class="close__logo" src="assets/appletto-wordmark.svg" width="1100" height="251" alt="Appletto" loading="lazy">
     </div>
-
-    <div class="svc">
-      <div class="card rv">
-        <div class="num">01</div>
-        <h3>Android development</h3>
-        <p>Native Kotlin and cross-platform builds, published and maintained under our own Google Play developer account.</p>
+    <div class="closing__links">
+      <div class="grid">
+        <p class="footer__lede span-4">A software company in Pakistan.</p>
+        <div class="span-2 start-7 footer__col"><h3>CardSweep</h3><ul><li><a href="#cardsweep">Screens</a></li><li><a href="#data">Your data</a></li><li><a href="#pro">Free and Pro</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Appletto</h3><ul><li><a href="#work">Work with us</a></li><li><a href="mailto:abdullahtahirme@gmail.com">Email</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Follow</h3><ul><li><a href="https://www.instagram.com/appletto.apps" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@app_letto" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.facebook.com/profile.php?id=61597948000671" target="_blank" rel="noopener">Facebook</a></li></ul></div>
       </div>
-      <div class="card rv">
-        <div class="num">02</div>
-        <h3>iOS development</h3>
-        <p>Swift and cross-platform apps built to pass App Store review the first time and feel native on every device.</p>
-      </div>
-      <div class="card rv">
-        <div class="num">03</div>
-        <h3>Product &amp; UI design</h3>
-        <p>Interface design, flows and store assets — the part that decides whether anyone keeps the app after day one.</p>
-      </div>
-      <div class="card rv">
-        <div class="num">04</div>
-        <h3>Backend &amp; APIs</h3>
-        <p>The services behind the app: authentication, payments, notifications, analytics and the infrastructure to run them.</p>
+      <div class="footer__legal">
+        <span>&copy; 2026 APPLETTO (SMC-PRIVATE) LIMITED &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></span>
+        <span>Google Play is a trademark of Google LLC. Other names and logos belong to their owners.</span>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="sec" id="contact" style="padding-top:0">
-  <div class="wrap">
-    <div class="contact rv">
-      <p class="eyebrow">Get in touch</p>
-      <h2>Tell us what you want to build</h2>
-      <p>Send us a short brief — what the app should do and who it is for. We will come back with a plan, a timeline and a price.</p>
-      <a class="mail" href="mailto:abdullahtahirme@gmail.com">abdullahtahirme@gmail.com</a>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:abdullahtahirme@gmail.com">Email us</a>
-        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.appletto.cardsweep" target="_blank" rel="noopener">See CardSweep</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div class="brand">
-        <img src="assets/appletto-logo.svg" width="110" height="25" alt="Appletto">
-      </div>
-      <div class="foot-links">
-        <a href="#apps">Apps</a>
-        <a href="#services">What we do</a>
-        <a href="mailto:abdullahtahirme@gmail.com">Contact</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-      </div>
-    </div>
-    <p class="legal">
-      &copy; <span id="yr">2026</span> APPLETTO (SMC-PRIVATE) LIMITED. All rights reserved.<br>
-      Google Play and the Google Play logo are trademarks of Google LLC. Other names and logos in screenshots belong to their owners.
-    </p>
   </div>
 </footer>
 
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  // sticky header border
-  var hdr = document.querySelector('header');
-  var onScroll = function(){ hdr.classList.toggle('stuck', window.scrollY > 8); };
-  onScroll();
-  addEventListener('scroll', onScroll, { passive: true });
-
-  // reveal on scroll
-  if (document.documentElement.classList.contains('js')) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.rv').forEach(function (el, i) {
-      el.style.transitionDelay = (i % 4) * 70 + 'ms';
-      io.observe(el);
-    });
-  }
-</script>
+<script type="module" src="kit/system.js"></script>
+<script type="module" src="kit/motion/motion.js"></script>
 </body>
 </html>
